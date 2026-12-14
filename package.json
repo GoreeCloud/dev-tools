@@ -1,0 +1,16 @@
+{
+  "name": "goreecloud-dev-tools",
+  "version": "0.1.0-dev.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "tools/*"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}
