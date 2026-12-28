@@ -1,5 +1,11 @@
 # GoreeCloud Dev Tools
 
+| Document control | Value |
+| --- | --- |
+| Internal document revision | rev.1 |
+| External document version | 1.0.0 (first explicitly numbered edition) |
+| Last edited | 2026-12-28T19:35:51+00:00 |
+
 **Build, inspect, and transform with confidence.**
 
 An open-source monorepo for privacy-first developer utilities, with independently testable tools and shared contracts. This is a development foundation, not a released application.
@@ -20,3 +26,7 @@ The monorepo owns developer-facing utility modules; UCLI Tools retains command-l
 See [roadmap](docs/ROADMAP.md), [implemented features](docs/IMPLEMENTED%20FEATURES.md), [planned features](docs/PLANNED%20FEATURES.md), [integrations](docs/INTEGRATIONS.md), [competitive objectives](docs/COMPETITIVE-OBJECTIVES.md) and [changelogs](docs/CHANGELOGS.md).
 
 License: MIT.
+
+## Bounded local tool adapter
+
+Use the source-only [tool contract v1](docs/TOOL-CONTRACT.md) to discover and run the two existing tools and RFC 3986 URL component encoding/decoding with bounded UTF-8 inputs and stable error codes. Existing direct APIs are unchanged. No network transport or deployment.
