@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import test from "node:test";
 import assert from "node:assert/strict";
-import { runTool, listTools, MAX_INPUT_BYTES, MAX_OUTPUT_BYTES } from "./tool-runner.js";
+import { runTool, listTools, describeTools, MAX_INPUT_BYTES, MAX_OUTPUT_BYTES } from "./tool-runner.js";
 
 const fail = code => ({ version: 1, ok: false, error: { code } });
 const ok = result => ({ version: 1, ok: true, result });
@@ -59,4 +59,19 @@ test("empty string and literal delimiters", () => {
 
 test("rejects JSON-escaped output that exceeds the result ceiling", () => {
   assert.deepEqual(runTool("url.component.decode", "\0".repeat(MAX_INPUT_BYTES)), fail("OUTPUT_LIMIT"));
+});
+
+test("static discovery is deterministic, detached and never grants execution", () => {
+  const first = describeTools();
+  assert.deepEqual(first.tools.map(tool => tool.id), listTools());
+  assert.equal(first.schema_version, 1);
+  assert.equal(first.contract_version, 1);
+  assert.equal(first.input_utf8_bytes_max, MAX_INPUT_BYTES);
+  assert.equal(first.result_json_utf8_bytes_max, MAX_OUTPUT_BYTES);
+  assert.equal(first.remote_execution_allowed, false);
+  assert.equal(first.production_authorized, false);
+  first.tools[0].id = "changed";
+  first.remote_execution_allowed = true;
+  assert.equal(describeTools().tools[0].id, "json.validate");
+  assert.equal(describeTools().remote_execution_allowed, false);
 });

@@ -26,6 +26,26 @@ const tools = new Map([
 export function listTools() {
   return [...tools.keys()];
 }
+// Public static metadata, intentionally separate from execution and admission.
+export function describeTools() {
+  return {
+    schema_version: 1,
+    owner: "GoreeCloud/dev-tools",
+    contract_version: TOOL_CONTRACT_VERSION,
+    input_utf8_bytes_max: MAX_INPUT_BYTES,
+    result_json_utf8_bytes_max: MAX_OUTPUT_BYTES,
+    cancellation: "pre-start-only",
+    execution: "trusted-local-in-process",
+    remote_execution_allowed: false,
+    production_authorized: false,
+    tools: listTools().map(id => ({
+      id,
+      input: "well-formed-unicode-string",
+      result: id === "json.validate" ? "json-validity" :
+        id === "text.inspect" ? "text-counts" : "text",
+    })),
+  };
+}
 const failure = code => ({ version: TOOL_CONTRACT_VERSION, ok: false, error: { code } });
 
 /**
