@@ -1,5 +1,11 @@
 # Integrations
 
+| Document control | Value |
+| --- | --- |
+| Internal document revision | rev.1 |
+| External document version | 1.0.0 (first explicitly numbered edition) |
+| Last edited | 2026-12-28T19:35:51+00:00 |
+
 No platform integration is implemented. Review independently:
 - GC UI: pending for any user-facing interface.
 - Mesh: pending for scoped interoperability; do not enable remote execution implicitly.
@@ -10,3 +16,7 @@ No platform integration is implemented. Review independently:
 - GoreeCloud AI and Notify: separately assess when there is a justified use case; no external processing by default.
 
 UCLI Tools and Server Tools retain existing CLI and infrastructure ownership. Reuse through documented contracts when justified rather than duplicating implementations.
+
+## Local contract boundary
+
+Versioned source-only adapter: [Tool Contract](TOOL-CONTRACT.md). UCLI/Mesh routing is unqualified and requires independently authenticated authorization, transport limits, cancellation and denied-path tests; local output may be sensitive. No automatic remote execution or network access.
