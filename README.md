@@ -2,9 +2,9 @@
 
 | Document control | Value |
 | --- | --- |
-| Internal document revision | rev.1 |
+| Internal document revision | rev.2 |
 | External document version | 1.0.0 (first explicitly numbered edition) |
-| Last edited | 2026-12-28T19:35:51+00:00 |
+| Last edited | 2026-12-28T19:42:04+00:00 |
 
 **Build, inspect, and transform with confidence.**
 
@@ -30,3 +30,5 @@ License: MIT.
 ## Bounded local tool adapter
 
 Use the source-only [tool contract v1](docs/TOOL-CONTRACT.md) to discover and run the two existing tools and RFC 3986 URL component encoding/decoding with bounded UTF-8 inputs and stable error codes. Existing direct APIs are unchanged. No network transport or deployment.
+
+Static discovery: export `describeTools()` from the local adapter to inspect a detached, versioned metadata envelope. No transport or execution permission is granted.
